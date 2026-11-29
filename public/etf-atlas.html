@@ -68,7 +68,7 @@ select{height:42px;font:inherit;font-size:15px;color:var(--ink);background:var(-
 .pbody{padding:18px 20px 22px}
 .desc{margin:0}
 .cnote{margin:8px 0 0;font-size:14px;color:var(--mute)}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px;margin:14px 0 0}
 .facts div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .facts dt{font-size:12px;color:var(--mute)}
 .facts dd{margin:0;font-weight:700;font-size:14px;line-height:1.25}
@@ -137,7 +137,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .flinks a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:14px}
 .flinks a+a{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 @media(max-width:600px){.flinks a{flex:1;justify-content:center}}
-.views{grid-column:1/-1;display:inline-flex;justify-self:start;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:6px}
+.aum{font-weight:700;color:var(--ink)}
+.sbar{display:block;height:6px;border-radius:3px;background:var(--card);margin-top:4px;overflow:hidden}
+.sbar i{display:block;height:100%;background:var(--c);border-radius:3px}
+.views{grid-column:1/-1;display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;justify-self:start;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:6px}
 .views a{display:flex;align-items:center;height:42px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;color:var(--mute)}
 .views a.on{background:var(--ink);color:var(--bg)}
 #rview{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--pos:light-dark(#257de0,#338ced);--neg:light-dark(#ec4647,#eb6263);padding-top:20px;padding-bottom:36px}
@@ -189,7 +192,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .scrollx{overflow-x:auto}
 .src{font-size:13px;color:var(--mute);margin:14px 0 0}
 @media(max-width:1020px){.charts{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.fig{height:280px}.rhead{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.views{display:flex;justify-self:stretch}.views a{flex:1;justify-content:center;padding:0 8px}}
+@media(max-width:600px){.fig{height:280px}.rhead{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.views{display:flex;justify-self:stretch}.views a{flex:none;white-space:nowrap;padding:0 12px}}
 #wview{--wpos:light-dark(#257de0,#338ced);--wneg:light-dark(#ec4647,#eb6263);padding-top:20px;padding-bottom:36px}
 .qwrap{overflow-x:auto;margin:0 -4px;padding:0 4px 6px}
 .qt{display:grid;gap:3px;min-width:max-content}
@@ -234,8 +237,28 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .wt tr{cursor:pointer}
 .wt tr.on td{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 @media(max-width:1020px){.wtwo{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.srow{grid-template-columns:8.2em minmax(0,1fr) 4em;gap:6px}.sn{font-size:13px}.views a{padding:0 6px;font-size:14px}}
+@media(max-width:600px){.srow{grid-template-columns:8.2em minmax(0,1fr) 4em;gap:6px}.sn{font-size:13px}.views a{font-size:14px}}
 .qh.ytd{outline:2px dashed var(--mute);outline-offset:-2px}
+#sview{--spos:light-dark(#2f7d4f,#3f9a63);--sneg:light-dark(#d2453f,#e0605a);padding-top:20px;padding-bottom:36px}
+#sview .srow{cursor:default}
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:flex-start;margin-bottom:8px}
+.stbl{width:100%;border-collapse:separate;border-spacing:4px;font-size:15px;min-width:640px}
+.stbl th{font-size:13px;color:var(--mute);font-weight:600;text-align:center;padding:0}
+.stbl th button{width:100%;min-height:40px;border:0;border-radius:10px;background:var(--card2);cursor:pointer;font-weight:700;font-size:13px;color:var(--ink);white-space:nowrap;padding:0 10px}
+.stbl th button.on{background:var(--ink);color:var(--bg)}
+.stbl th.sl,.stbl th.sh{text-align:left;padding:0 10px}
+.stbl td{border-radius:10px;padding:10px;background:var(--card2)}
+.stbl td.sl{white-space:nowrap;position:sticky;left:0;z-index:1}
+.stbl td.sl b{font-size:17px;font-weight:800;margin-right:8px}
+.stbl td.sl span{font-size:13px;color:var(--mute)}
+.stbl td.sh{font-size:13px;color:var(--mute);min-width:15em}
+.stbl td.sh em{font-style:normal;font-weight:700;color:var(--ink);white-space:nowrap}
+.stbl td.sc{text-align:center;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:5.2em}
+.stbl td.na{color:var(--mute);font-weight:600}
+.stbl td.r{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stbl tr.spy td.sl,.stbl tr.spy td.sh,.stbl tr.spy td.r{background:color-mix(in srgb,#f47230 16%,var(--card2))}
+#svs .sn small{color:var(--mute);font-weight:500}
+@media(max-width:600px){.stbl{font-size:14px}.stbl td{padding:8px}.stbl td.sl b{font-size:15px}.stbl td.sl span{display:block}}
 </style>
 </head>
 <body>
@@ -250,7 +273,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     <input id="q" type="search" autocomplete="off" placeholder="Search MSCI, SCHD, Nikkei, gold…">
     <div id="results" class="results" hidden></div>
   </div>
-  <nav class="views" aria-label="Views"><a href="#sp500" id="v-etf" class="on">ETF finder</a><a href="#returns" id="v-ret">Historical returns</a><a href="#winners" id="v-win">Winners &amp; losers</a></nav>
+  <nav class="views" aria-label="Views"><a href="#sp500" id="v-etf" class="on">ETF finder</a><a href="#returns" id="v-ret">Historical returns</a><a href="#winners" id="v-win">Winners &amp; losers</a><a href="#sectors" id="v-sec">Sectors</a></nav>
 </header>
 <div id="etfview">
 
@@ -275,7 +298,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
       <div class="seg" id="seg"></div>
       <p class="levnote" id="levnote" hidden>Leveraged and inverse funds reset daily, so over weeks or months they can stray far from the multiple shown. Most charge close to 1% a year.</p>
       <div id="list"></div>
-      <p class="pfoot">Fees are net expense ratios from issuer pages, checked November 2026 (Tokyo funds: JPX trust fee). Cost = growth lost to the fee versus a fee-free fund. Tap a ticker for its quote. Not investment advice.</p>
+      <p class="pfoot">Fees are net expense ratios from issuer pages, checked November 2026 (Tokyo funds: JPX trust fee). Fund sizes (AUM) from StockAnalysis.com, late October to November 2026, US-listed funds only. Cost = growth lost to the fee versus a fee-free fund. Tap a ticker for its quote. Not investment advice.</p>
     </div>
   </aside>
 </div>
@@ -315,6 +338,16 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     <div class="cbox"><h3>20-year scorecard</h3><p class="csub">Full years 2006–2025; 2026 YTD shown separately. Ranks are within the group shown. Tap a column to sort.</p><div class="scrollx"><table class="wt" id="wtbl"></table></div></div>
   </div>
   <p class="src">Calendar-year returns in US dollars. S&amp;P 500, Russell 2000, MSCI EAFE, MSCI EM and MSCI country indices: total return with dividends reinvested (<a href="https://novelinvestor.com/historical-returns/" target="_blank" rel="noopener">Novel Investor</a>, MSCI data; MSCI China and India 2012–2025 from MSCI factsheets). MSCI ACWI and World: net total return (<a href="https://www.msci.com/documents/10199/255599/msci-acwi-net.pdf" target="_blank" rel="noopener">MSCI factsheets</a>). Dow and Nasdaq-100: price return only, so they understate total return by about 2 and 1 points a year (<a href="https://www.slickcharts.com/dowjones/returns" target="_blank" rel="noopener">SlickCharts</a>). 2026 YTD runs through October 30, 2026: MSCI indices from MSCI factsheets (net USD; China gross); Dow, Nasdaq-100 and S&amp;P 500 from FRED closing prices (price only, so the S&amp;P 500 figure leaves out about a point of dividends); Russell 2000 total return from FTSE Russell. Country returns include currency moves. Past results do not predict future ones; not investment advice.</p>
+</section>
+<section id="sview" class="wrap" hidden>
+  <div class="rhead"><h2 id="stitle"></h2></div>
+  <div class="cbox">
+    <div class="shead"><div><h3>Total returns of the 11 Select Sector SPDR ETFs vs SPY</h3><p class="csub">Through November 27, 2026, dividends reinvested. 5- and 10-year figures are annualized. Tap a column to re-rank.</p></div>
+    <label class="tog" for="sholdtog"><input type="checkbox" id="sholdtog" checked> Show top holdings</label></div>
+    <div class="scrollx"><table class="stbl" id="stbl"></table></div>
+  </div>
+  <div class="cbox" style="margin-top:16px"><h3 id="svt"></h3><div class="ychips" id="scmp"></div><div id="svs"></div></div>
+  <p class="src">Returns: <a href="https://totalrealreturns.com/n/SPY,XLP,XLV,XLU,XLE,XLF,XLK" target="_blank" rel="noopener">Total Real Returns</a>, fund prices with dividends reinvested, through Nov 27, 2026. XLC launched in June 2018, so it has no 10-year record. Top 3 holdings and their combined weight: State Street data via <a href="https://www.fool.com/investing/2026/08/07/every-sp-500-sector-etf-ranked-top-3-holdings/" target="_blank" rel="noopener">The Motley Fool</a>, August 2026; holdings shift over time. AUM: StockAnalysis.com, late Oct–Nov 2026. All sector funds charge 0.08% a year; SPY charges 0.0945%. Not investment advice.</p>
 </section>
 
 <p class="wrap meta" id="meta"></p>
@@ -936,6 +969,59 @@ document.addEventListener('click',e=>{
 return {show:render};
 })();
 
+const S=(()=>{
+// [ticker, sector, ytd, 1y, 5y/yr, 10y/yr, top3, top3 weight %]
+const SEC=[
+['XLE','Energy',40.67,42.09,21.48,9.79,'ExxonMobil, Chevron, ConocoPhillips',42.1],
+['XLP','Consumer Staples',21.62,20.68,8.01,9.00,'Walmart, Costco, Procter & Gamble',26.7],
+['XLV','Health Care',20.47,18.21,8.65,12.10,'Eli Lilly, Johnson & Johnson, AbbVie',34.3],
+['XLB','Materials',16.47,19.46,5.92,9.89,'Linde, Newmont, Freeport-McMoRan',25.3],
+['XLK','Technology',11.64,13.45,14.89,22.14,'Nvidia, Apple, Microsoft',35.2],
+['XLRE','Real Estate',12.02,10.19,1.82,7.56,'Welltower, Prologis, Equinix',27.0],
+['XLF','Financials',5.64,9.65,9.95,11.85,'JPMorgan Chase, Berkshire Hathaway, Visa',30.8],
+['XLI','Industrials',7.58,9.59,11.57,12.08,'Caterpillar, GE Aerospace, RTX',18.6],
+['XLY','Consumer Discretionary',1.10,2.94,4.16,12.35,'Amazon, Tesla, Home Depot',44.7],
+['XLU','Utilities',4.57,-0.04,8.77,9.78,'NextEra Energy, Southern Co., Duke Energy',27.8],
+['XLC','Communication Services',-7.86,-4.93,7.99,null,'Alphabet, Meta Platforms, AT&T',43.0]];
+const SPY=['SPY','S&P 500',7.64,8.31,11.15,14.43,'Nvidia, Apple, Microsoft',null];
+const COLS=[[2,'YTD'],[3,'1 year'],[4,'5 yr / yr'],[5,'10 yr / yr']];
+const ss={k:3,dir:-1,cmp:3,hold:true};
+const g=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fp=v=>v==null?'n/a':Math.abs(v)<0.05?'0.0%':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+'%';
+function cell(v,k){if(v==null)return '<td class="sc na">n/a</td>';
+  const all=SEC.concat([SPY]).map(r=>r[k]).filter(x=>x!=null),mx=Math.max(...all.map(Math.abs),1);
+  const p=Math.round(10+Math.min(Math.abs(v)/mx,1)*72);
+  return '<td class="sc" style="background:color-mix(in srgb,var('+(v>=0?'--spos':'--sneg')+') '+p+'%,var(--card2));color:'+(p>52?'#fff':'var(--ink)')+'">'+fp(v)+'</td>'}
+function render(){
+  const rows=SEC.slice().sort((a,b)=>{const x=a[ss.k],y=b[ss.k];if(x==null)return 1;if(y==null)return -1;return ss.dir*(x-y)});
+  const lbl=COLS.find(c=>c[0]===ss.k)[1];
+  g('stitle').textContent='S&P 500 sector scorecard: '+rows[0][1]+' leads on '+lbl.replace(' / yr',' annualized').toLowerCase();
+  g('sholdtog').checked=ss.hold;
+  const head='<thead><tr><th class="sl">Sector ETF</th>'+(ss.hold?'<th class="sh">Top 3 holdings</th>':'')+COLS.map(c=>'<th><button data-sk="'+c[0]+'" class="'+(c[0]===ss.k?'on':'')+'">'+c[1]+(c[0]===ss.k?(ss.dir<0?' ▾':' ▴'):'')+'</button></th>').join('')+'<th class="r">AUM</th></tr></thead>';
+  const tr=(r,spy)=>{const a=typeof AUM!=='undefined'&&AUM[r[0]];
+    return '<tr class="'+(spy?'spy':'')+'"><td class="sl"><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></td>'+(ss.hold?'<td class="sh">'+esc(r[6])+(r[7]?' <em>'+r[7].toFixed(1)+'%</em>':'')+'</td>':'')+COLS.map(c=>cell(r[c[0]],c[0])).join('')+'<td class="r">'+(a?bn(a):'')+'</td></tr>'};
+  g('stbl').innerHTML=head+'<tbody>'+rows.map(r=>tr(r,false)).join('')+tr(SPY,true)+'</tbody>';
+  // vs SPY bars
+  g('scmp').innerHTML=COLS.map(c=>'<button class="pre'+(c[0]===ss.cmp?' on':'')+'" data-sc="'+c[0]+'">'+c[1]+'</button>').join('');
+  const base=SPY[ss.cmp],bs=SEC.filter(r=>r[ss.cmp]!=null).map(r=>[r,r[ss.cmp]-base]).sort((a,b)=>b[1]-a[1]);
+  const mx=Math.max(...bs.map(x=>Math.abs(x[1])),1),beat=bs.filter(x=>x[1]>0).length;
+  g('svt').textContent=beat+' of '+bs.length+' sectors beat the S&P 500 ('+fp(base)+') over '+COLS.find(c=>c[0]===ss.cmp)[1].replace(' / yr',', annualized');
+  g('svs').innerHTML=bs.map(([r,d])=>'<div class="srow"><span class="sn">'+r[0]+' <small>'+esc(r[1])+'</small></span><span class="strack"><i style="'+(d>=0?'left:50%':'right:50%')+';width:'+(Math.abs(d)/mx*50).toFixed(1)+'%;background:var('+(d>=0?'--spos':'--sneg')+')"></i></span><span class="sv">'+(d>0?'+':d<0?'−':'')+Math.abs(d).toFixed(1)+' pts</span></div>').join('');
+}
+document.addEventListener('click',e=>{
+  if(g('sview').hidden)return;let b;
+  if(b=e.target.closest('[data-sk]')){const k=+b.dataset.sk;if(ss.k===k)ss.dir=-ss.dir;else{ss.k=k;ss.dir=-1}render();return}
+  if(b=e.target.closest('[data-sc]')){ss.cmp=+b.dataset.sc;render()}
+});
+g('sholdtog').addEventListener('change',e=>{ss.hold=e.target.checked;render()});
+return {show:render};
+})();
+
+const AUM={'ACWI':32.62,'ACWX':17.50,'AGG':138.51,'CMDY':0.75734,'EEM':29.07,'EFA':76.80,'EMB':12.69,'EMXC':24.94,'EWA':1.25,'EWC':7.41,'EWG':1.55,'EWH':1.22,'EWJ':23.18,'EWQ':0.33803,'EWU':3.80,'EWY':21.94,'EWZ':13.78,'GSG':1.05,'HYG':16.81,'IAGG':12.58,'IAU':62.34,'IAUM':8.08,'IBIT':65.27,'IEF':41.68,'IEFA':189.88,'IEMG':150.82,'IJH':121.26,'IJR':101.82,'INDA':5.87,'INDY':0.51235,'ITOT':95.96,'IVE':49.87,'IVV':880.08,'IVW':76.86,'IWB':48.57,'IWD':83.69,'IWF':124.50,'IWM':74.64,'IWV':20.32,'IXUS':57.57,'LQD':28.82,'MBB':35.27,'MCHI':5.75,'MTUM':18.51,'MUB':51.71,'QUAL':48.44,'SGOV':116.26,'SHY':27.18,'SLV':28.71,'TIP':14.45,'TLT':46.77,'URTH':8.64,'USHY':25.55,'USMV':23.78,'VLUE':9.00,'DVY':23.21,'BND':164.68,'BNDX':84.34,'MGK':34.15,'MGV':13.87,'VAW':2.93,'VBIL':14.14,'VCR':5.81,'VDC':7.94,'VDE':11.51,'VEA':227.71,'VEU':66.89,'VFH':13.13,'VGT':147.01,'VHT':19.65,'VIG':112.99,'VIOO':4.00,'VIS':7.72,'VMBS':15.75,'VNQ':36.83,'VONE':9.06,'VONG':45.80,'VONV':22.53,'VOO':1050,'VOOG':27.45,'VOOV':6.80,'VOX':5.79,'VPU':8.01,'VT':81.91,'VTEB':51.34,'VTHR':4.88,'VTI':691.75,'VTIP':20.92,'VTV':191.63,'VTWO':16.21,'VUG':227.91,'VWO':122.57,'VXUS':161.20,'VYM':81.45,'IVOO':3.77,'SPY':812.12,'SPYM':182.61,'DIA':46.37,'MDY':25.76,'SPMD':18.47,'SPSM':15.85,'SPTM':14.13,'SPYG':54.98,'SPYV':38.79,'SDY':22.18,'XLB':8.05,'XLC':22.98,'XLE':44.51,'XLF':52.42,'XLI':30.55,'XLK':120.32,'XLP':15.64,'XLRE':7.98,'XLU':23.97,'XLV':47.51,'XLY':22.20,'SPGM':1.80,'FEZ':4.09,'GLD':135.54,'GLDM':30.57,'BIL':51.30,'JNK':5.73,'SPAB':10.46,'SPTL':11.66,'SCHA':22.08,'SCHB':44.50,'SCHD':123.77,'SCHE':12.24,'SCHF':67.91,'SCHH':12.29,'SCHM':14.96,'SCHP':17.45,'SCHX':73.69,'SCHZ':10.69,'SMBS':6.39,'SSO':8.74,'UPRO':5.50,'SH':0.94951,'SDS':0.37806,'SPXU':0.41476,'DDM':0.52881,'UDOW':0.90049,'DOG':0.10458,'DXD':0.04476,'SDOW':0.14591,'QLD':14.20,'TQQQ':35.85,'PSQ':0.63543,'QID':0.22747,'SQQQ':1.95,'UWM':0.21096,'RWM':0.1443,'TWM':0.06155,'TBT':0.31029,'NOBL':11.57,'QQQ':481.82,'QQQM':107.32,'RSP':98.41,'SPXL':6.95,'SPXS':0.32151,'TNA':1.28,'TZA':0.23502,'TMF':2.03,'TMV':0.19246,'QQQE':1.44,'XYLD':3.39,'QYLD':8.40,'RYLD':1.29,'DJIA':0.19098,'DAX':0.2118,'GURU':0.05836,'FBTC':14.43,'FHLC':3.75,'FNCL':2.28,'FTEC':21.06,'ONEQ':10.70,'GBTC':10.08,'BTC':5.09,'BITB':3.10,'KMLM':0.5907,'DBMF':5.09,'QAI':0.99607,'SGOL':6.95,'SIVR':3.81,'DJP':1.04,'ARKB':2.64,'ASHR':1.33,'BAR':1.33,'BCI':3.53,'BBJP':19.20};
+const bn=v=>v>=1000?'$'+(v/1000).toFixed(2)+'T':v>=1?'$'+(v>=100?v.toFixed(0):v.toFixed(1))+'B':'$'+Math.round(v*1000)+'M';
+const aumOf=e=>e[6]?null:(AUM[e[0]]??null);
+const idxTot=x=>x.e.reduce((s,e)=>s+(e[4]!=='p'&&aumOf(e)?aumOf(e):0),0);
 const COL={us:'#1d5bff',style:'#0e8c79',sector:'#e07400',global:'#0b86b8',world:'#d9303a',bond:'#3f46c9',alt:'#8b3cf0',real:'#a87508'};
 const byId=Object.fromEntries(I.map(x=>[x.id,x]));
 const catName=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
@@ -981,7 +1067,7 @@ function renderHead(){
   $('panel').style.setProperty('--c',COL[x.c]);
   $('phead').innerHTML='<div class="prow"><span>'+esc(catName[x.c])+' · '+esc(x.p)+'</span><button class="close" id="close" aria-label="Close">×</button></div><h2>'+esc(x.n)+'</h2>';
   $('pinfo').innerHTML='<p class="desc">'+esc(x.d)+'</p>'+(note?'<p class="cnote">'+esc(note)+'</p>':'')+
-   '<dl class="facts"><div><dt>Holdings</dt><dd>'+esc(x.k[0])+'</dd></div><div><dt>Weighting</dt><dd>'+esc(x.k[1])+'</dd></div><div><dt>Coverage</dt><dd>'+esc(x.k[2])+'</dd></div></dl>';
+   '<dl class="facts"><div><dt>Holdings</dt><dd>'+esc(x.k[0])+'</dd></div><div><dt>Weighting</dt><dd>'+esc(x.k[1])+'</dd></div><div><dt>Coverage</dt><dd>'+esc(x.k[2])+'</dd></div>'+(idxTot(x)?'<div><dt>Money in its ETFs</dt><dd>'+bn(idxTot(x))+'</dd></div>':'')+'</dl>';
   const lv=x.e.filter(e=>isLev(e[4])).length,cn=x.e.length-lv;
   if(!lv)st.mode='core';
   $('seg').className='seg'+(lv?'':' one');
@@ -1008,20 +1094,20 @@ function renderCalc(){
     const tag=lev?'<span class="tag l">'+LEV[e[4]]+'</span>':best?'<span class="tag b">Lowest fee</span>':e[4]!=='t'?'<span class="tag">'+REL[e[4]]+'</span>':'';
     const url='https://finance.yahoo.com/quote/'+encodeURIComponent(sym);
     const open=st.fund===e[0],relx=lev?'Aims for '+LEV[e[4]].replace(' daily','')+' the index\'s daily return':{t:'Holds the index as published',v:'Tracks a close variant of this index',p:'Tracks a different index for the same market',c:'Holds the index and sells call options on it'}[e[4]];
-    const det=open?'<div class="fdet"><dl><div><dt>Index</dt><dd>'+esc(x.n)+'</dd></div><div><dt>Relationship</dt><dd>'+esc(relx)+'</dd></div><div><dt>Expense ratio</dt><dd>'+(e[3]!=null?pct(e[3]):'See issuer')+'</dd></div>'+(e[3]!=null?'<div><dt>Fee per year on '+usd(P)+'</dt><dd>'+usd(P*e[3]/100)+'</dd></div><div><dt>Fee cost over '+n+' years</dt><dd>'+usd(cost(e[3]))+'</dd></div>'+(p.length>1&&!best&&!lev?'<div><dt>Extra vs '+esc(p[0][0])+'</dt><dd>'+usd(cost(e[3])-cost(p[0][3]))+'</dd></div>':''):'')+'<div><dt>Issuer</dt><dd>'+esc(e[2])+'</dd></div><div><dt>Listed</dt><dd>'+esc(e[7]||'US (NYSE / Nasdaq / Cboe)')+'</dd></div></dl><div class="flinks"><a href="'+url+'" target="_blank" rel="noopener">Price &amp; chart on Yahoo Finance ↗</a>'+(e[7]?'':'<a href="https://www.etf.com/'+encodeURIComponent(e[0])+'" target="_blank" rel="noopener">Fund profile on etf.com ↗</a>')+'</div></div>':'';
-    return '<div class="fund'+(best?' isbest':'')+(open?' open':'')+'" role="button" tabindex="0" aria-expanded="'+open+'" data-fund="'+esc(e[0])+'"><span class="ftick">'+esc(e[0])+'</span><div><span class="fname">'+esc(e[1])+'</span><div class="fmeta"><span>'+esc(e[2])+'</span><span>'+esc(e[7]||'US-listed')+'</span>'+tag+'</div></div><div class="ffee"><b>'+(e[3]!=null?pct(e[3]):'—')+'</b><small>'+(e[3]!=null?usd(cost(e[3]))+' / '+n+' yrs':'see issuer')+'</small></div>'+(e[5]?'<div class="fnote">'+esc(e[5])+'</div>':'')+(e[3]!=null?'<div class="fbar"><i style="width:'+Math.max(e[3]/mx*100,2).toFixed(1)+'%"></i></div>':'')+'<span class="chev" aria-hidden="true">'+(open?'Hide details ▴':'Details ▾')+'</span>'+det+'</div>'}).join('');
+    const det=open?'<div class="fdet"><dl><div><dt>Index</dt><dd>'+esc(x.n)+'</dd></div><div><dt>Relationship</dt><dd>'+esc(relx)+'</dd></div><div><dt>Expense ratio</dt><dd>'+(e[3]!=null?pct(e[3]):'See issuer')+'</dd></div>'+(aumOf(e)?'<div><dt>Fund size (AUM)</dt><dd>'+bn(aumOf(e))+'</dd></div>'+(e[4]!=='p'&&idxTot(x)?'<div><dt>Share of money tracking this index</dt><dd>'+(aumOf(e)/idxTot(x)*100).toFixed(1)+'%<span class="sbar"><i style="width:'+(aumOf(e)/idxTot(x)*100).toFixed(1)+'%"></i></span></dd></div>':'<div><dt>Money note</dt><dd>Proxy: tracks a different index, so not counted in this index\'s total</dd></div>'):'<div><dt>Fund size (AUM)</dt><dd>Not available for this local listing</dd></div>')+(e[3]!=null?'<div><dt>Fee per year on '+usd(P)+'</dt><dd>'+usd(P*e[3]/100)+'</dd></div><div><dt>Fee cost over '+n+' years</dt><dd>'+usd(cost(e[3]))+'</dd></div>'+(p.length>1&&!best&&!lev?'<div><dt>Extra vs '+esc(p[0][0])+'</dt><dd>'+usd(cost(e[3])-cost(p[0][3]))+'</dd></div>':''):'')+'<div><dt>Issuer</dt><dd>'+esc(e[2])+'</dd></div><div><dt>Listed</dt><dd>'+esc(e[7]||'US (NYSE / Nasdaq / Cboe)')+'</dd></div></dl><div class="flinks"><a href="'+url+'" target="_blank" rel="noopener">Price &amp; chart on Yahoo Finance ↗</a>'+(e[7]?'':'<a href="https://www.etf.com/'+encodeURIComponent(e[0])+'" target="_blank" rel="noopener">Fund profile on etf.com ↗</a>')+'</div></div>':'';
+    return '<div class="fund'+(best?' isbest':'')+(open?' open':'')+'" role="button" tabindex="0" aria-expanded="'+open+'" data-fund="'+esc(e[0])+'"><span class="ftick">'+esc(e[0])+'</span><div><span class="fname">'+esc(e[1])+'</span><div class="fmeta"><span>'+esc(e[2])+'</span><span>'+esc(e[7]||'US-listed')+'</span>'+(aumOf(e)?'<span class="aum">AUM '+bn(aumOf(e))+'</span>':'')+tag+'</div></div><div class="ffee"><b>'+(e[3]!=null?pct(e[3]):'—')+'</b><small>'+(e[3]!=null?usd(cost(e[3]))+' / '+n+' yrs':'see issuer')+'</small></div>'+(e[5]?'<div class="fnote">'+esc(e[5])+'</div>':'')+(e[3]!=null?'<div class="fbar"><i style="width:'+Math.max(e[3]/mx*100,2).toFixed(1)+'%"></i></div>':'')+'<span class="chev" aria-hidden="true">'+(open?'Hide details ▴':'Details ▾')+'</span>'+det+'</div>'}).join('');
 }
 function setOpen(o){st.open=o&&mq.matches;$('panel').classList.toggle('open',st.open);$('scrim').classList.toggle('open',st.open);document.body.classList.toggle('lock',st.open)}
 function renderAll(){renderTabs();renderGrid();renderHead();renderCalc()}
 let wantOpen=false;
 function apply(){
   const h=decodeURIComponent(location.hash.slice(1));
-  const ret=h==='returns',win=h==='winners';
-  $('etfview').hidden=ret||win;$('rview').hidden=!ret;$('wview').hidden=!win;
-  $('v-etf').classList.toggle('on',!ret&&!win);$('v-ret').classList.toggle('on',ret);$('v-win').classList.toggle('on',win);
-  $('subline').textContent=ret?'Annual returns of US stocks, bonds, bills, real estate and gold since 1928.':win?'20 years of equity index returns plus 2026 so far, ranked year by year.':'Tap an index to see every ETF that tracks it, ranked by cost.';
+  const ret=h==='returns',win=h==='winners',sec=h==='sectors',oth=ret||win||sec;
+  $('etfview').hidden=oth;$('rview').hidden=!ret;$('wview').hidden=!win;$('sview').hidden=!sec;
+  $('v-etf').classList.toggle('on',!oth);$('v-ret').classList.toggle('on',ret);$('v-win').classList.toggle('on',win);$('v-sec').classList.toggle('on',sec);
+  $('subline').textContent=ret?'Annual returns of US stocks, bonds, bills, real estate and gold since 1928.':win?'20 years of equity index returns plus 2026 so far, ranked year by year.':sec?'How the 11 S&P 500 sectors stack up against the whole index.':'Tap an index to see every ETF that tracks it, ranked by cost.';
   $('v-etf').href='#'+st.id;
-  if(ret||win){setOpen(false);document.querySelector('.search').hidden=true;if(ret)R.show();else W.show();return}
+  if(oth){setOpen(false);document.querySelector('.search').hidden=true;if(ret)R.show();else if(win)W.show();else S.show();return}
   document.querySelector('.search').hidden=false;
   if(byId[h]){if(h!==st.id)st.fund=null;st.id=h}
   if(st.prov&&byId[st.id].p!==st.prov){st.prov='';$('prov').value=''}
