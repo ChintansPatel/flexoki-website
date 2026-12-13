@@ -1,3 +1,4 @@
+import SiteNav from '@/components/SiteNav'
 import { books, categories } from '@/content/bookshelf/books'
 
 export default function Bookshelf() {
@@ -8,12 +9,7 @@ export default function Bookshelf() {
         {/* Header */}
         <header className="text-center">
           <h1 className="text-3xl font-bold mb-4 text-fx-black">Chintan Patel</h1>
-          <nav className="flex justify-center space-x-6 text-fx-red">
-            <a href="/" className="hover:text-fx-orange transition-colors">About</a>
-            <a href="/writing" className="hover:text-fx-orange transition-colors">Writing</a>
-            <a href="/bookshelf" className="hover:text-fx-orange transition-colors font-semibold">Bookshelf</a>
-            <a href="/etf-atlas.html" className="hover:text-fx-orange transition-colors">ETF Atlas</a>
-          </nav>
+          <SiteNav current="/bookshelf" />
         </header>
 
         {/* Bookshelf Introduction */}

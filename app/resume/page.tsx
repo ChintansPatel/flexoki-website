@@ -1,3 +1,4 @@
+import SiteNav from '@/components/SiteNav'
 import Duration from '@/components/Duration'
 
 const certifications = [
@@ -30,12 +31,7 @@ export default function Resume() {
         {/* Header */}
         <header className="text-center space-y-4">
           <h1 className="text-3xl font-bold text-fx-black">Chintan Patel</h1>
-          <nav className="flex justify-center gap-6 text-fx-red">
-            <a href="/" className="hover:text-fx-orange transition-colors">About</a>
-            <a href="/writing" className="hover:text-fx-orange transition-colors">Writing</a>
-            <a href="/bookshelf" className="hover:text-fx-orange transition-colors">Bookshelf</a>
-            <a href="/etf-atlas.html" className="hover:text-fx-orange transition-colors">ETF Atlas</a>
-          </nav>
+          <SiteNav />
         </header>
 
         {/* Experience */}

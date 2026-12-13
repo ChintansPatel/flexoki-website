@@ -1,3 +1,4 @@
+import SiteNav from '@/components/SiteNav'
 import AboutContent from '@/content/about.md'
 
 export default function Home() {
@@ -8,12 +9,7 @@ export default function Home() {
         {/* Header */}
         <header className="text-center">
           <h1 className="text-3xl font-bold mb-4 text-fx-black">Chintan Patel</h1>
-          <nav className="flex justify-center space-x-6 text-fx-red">
-            <a href="/" className="hover:text-fx-orange transition-colors font-semibold">About</a>
-            <a href="/writing" className="hover:text-fx-orange transition-colors">Writing</a>
-            <a href="/bookshelf" className="hover:text-fx-orange transition-colors">Bookshelf</a>
-            <a href="/etf-atlas.html" className="hover:text-fx-orange transition-colors">ETF Atlas</a>
-          </nav>
+          <SiteNav current="/" />
         </header>
 
         {/* About Content — edit this in content/about.mdx */}
