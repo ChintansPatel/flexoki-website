@@ -1,4 +1,4 @@
-import { books } from '@/content/bookshelf/books'
+import { books, categories } from '@/content/bookshelf/books'
 
 export default function Bookshelf() {
   return (
@@ -24,18 +24,28 @@ export default function Bookshelf() {
         </section>
 
         {/* Books List — add new books in content/bookshelf/books.ts */}
-        <section className="space-y-4">
-          {books.map((book) => (
-            <div key={book.slug}>
-              <a
-                href={`/bookshelf/${book.slug}`}
-                className="text-fx-red hover:text-fx-orange transition-colors text-lg font-medium"
-              >
-                {book.title}{book.favorite ? ' *' : ''}
-              </a>
-            </div>
-          ))}
-        </section>
+        {categories.map(category => {
+          const titles = books.filter(book => book.category === category)
+          if (!titles.length) return null
+
+          return (
+            <section key={category} className="space-y-3">
+              <h2 className="text-2xl font-bold text-fx-black">{category}</h2>
+              <ul className="space-y-3">
+                {titles.map(book => (
+                  <li key={book.slug}>
+                    <a
+                      href={`/bookshelf/${book.slug}`}
+                      className="text-fx-red hover:text-fx-orange transition-colors text-lg font-medium"
+                    >
+                      {book.title}{book.favorite ? ' *' : ''}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        })}
 
       </div>
     </main>
