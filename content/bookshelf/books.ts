@@ -17,4 +17,8 @@ export const books: Book[] = [
     title: 'Nudge: Improving Decisions About Health, Wealth, and Happiness: Richard H. Thaler and Cass R. Sunstein',
     slug: 'nudge',
   },
+  {
+    title: "Good to Great: Why Some Companies Make the Leap... and Others Don't: Jim Collins",
+    slug: 'good-to-great',
+  },
 ]
