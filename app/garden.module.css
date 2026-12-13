@@ -1,0 +1,77 @@
+.garden {
+  --rust: #a03819;
+  --rule: #ca9981;
+  color: #301b14;
+  width: min(90%, 42rem);
+  margin: auto;
+  padding: 2rem 0 4rem;
+  font: 1.25rem/1.45 Georgia, 'Times New Roman', serif;
+}
+:global(html.dark) .garden {
+  --rust: #ffa181;
+  --rule: #87513d;
+  color: #fff5df;
+}
+.garden header, .garden nav, .garden footer, .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.garden header { padding-bottom: 1rem; }
+.garden strong { font-size: 1.55rem; letter-spacing: -.04em; }
+.garden nav, .garden footer, .garden summary { font-size: 1.06rem; }
+.garden a, .garden summary { color: var(--rust); cursor: pointer; }
+.garden a:hover, .garden summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.garden section, .garden footer { border-top: 1px solid var(--rule); padding: 1.4rem 0; }
+.garden h1, .garden h2, .garden h2 a, .garden p {
+  color: inherit;
+  font-weight: 400;
+}
+.garden h1 {
+  font-size: clamp(2.6rem, 10vw, 5rem);
+  line-height: .99;
+  letter-spacing: -.055em;
+  margin: 1rem 0;
+}
+.garden h2 { font-size: 2.25rem; letter-spacing: -.04em; line-height: 1.15; margin-bottom: .65rem; }
+.sprig { float: right; width: 35%; color: var(--rust); }
+.intro { max-width: 26rem; margin-bottom: .7rem; text-wrap: pretty; }
+.garden details { clear: both; }
+.garden details p { margin-top: 1rem; }
+.row { flex-wrap: nowrap; padding: .45rem 0; }
+.row + .row { border-top: 1px solid color-mix(in srgb, var(--rule) 55%, transparent); }
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5%;
+  padding: .55rem 1% 1rem;
+  container-type: inline-size;
+}
+.shelf a {
+  background: linear-gradient(90deg,#0002,transparent 2%,#0001 4%,#fff5 5%,transparent 10%), #faf4e7;
+  border-radius: 3px 5px 5px 3px;
+  box-shadow: inset 0 0 0 1px #0001, 1px 2px #dfd6c1, 0 8px 13px #32190030;
+  aspect-ratio: .68;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  color: #251812;
+  font-size: 4.7cqw;
+  letter-spacing: -.055em;
+  padding: 13% 0 9%;
+}
+.shelf a:nth-child(2) { background-color: #ffdb42; }
+.shelf a:nth-child(3) { background-color: #efdfc4; }
+.shelf span { font: 14cqw/1 Georgia, serif; }
+.shelf small { font-size: max(10px, 2.65cqw); letter-spacing: -.02em; text-align: center; }
+.shelf a:hover { transform: translateY(-4px); text-decoration: none; }
+.garden footer { justify-content: flex-start; }
+.garden footer small { margin-left: auto; }
+@media (max-width: 800px) {
+  .garden { padding-top: 1rem; font-size: 1.1rem; }
+  .garden nav { width: 100%; gap: .45rem; font-size: 1rem; }
+  .garden h2 { font-size: 1.9rem; }
+}
