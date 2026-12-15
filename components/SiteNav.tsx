@@ -1,6 +1,6 @@
 const links = [
   ['/', 'About'],
-  ['/writing', 'Writing'],
+  ['/case-studies', 'Case Studies'],
   ['/bookshelf', 'Bookshelf'],
   ['/projects', 'Projects'],
 ]
