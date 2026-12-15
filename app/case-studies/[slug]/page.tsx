@@ -30,7 +30,7 @@ export default async function Study(props: Props) {
         <Article />
       </article>
       <footer className="flex flex-wrap gap-6 border-t border-fx-200 pt-5 text-fx-red">
-        <a href="/etf-atlas.html">Explore ETF Tracker Atlas</a>
+        <a href="/case-studies">All case studies</a>
         <a href="/resume">View my résumé</a>
       </footer>
     </main>

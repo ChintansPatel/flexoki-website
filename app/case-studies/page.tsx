@@ -13,7 +13,7 @@ export default function CaseStudies() {
       </header>
       <section className="space-y-3">
         <h2 className="text-2xl font-bold">Case Studies</h2>
-        <p className="leading-relaxed">How I approach problems in BI, data engineering and AI. These examples use my <a className="text-fx-red hover:text-fx-orange" href="/etf-atlas.html">ETF Tracker Atlas</a> so you can check the data behind each decision.</p>
+        <p className="leading-relaxed">I’ll share challenges from my work in business intelligence, data engineering and AI, including the decisions I made, the trade-offs I considered and what changed as a result.</p>
       </section>
       {studies.map(({ slug, topic, title, summary }) => (
         <article key={slug} className="space-y-2 border-t border-fx-200 pt-5">
