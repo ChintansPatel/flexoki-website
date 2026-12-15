@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation'
 
 export default function Writing() {
-  redirect('/case-studies')
+  redirect('/insights')
 }

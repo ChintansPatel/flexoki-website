@@ -1,14 +1,5 @@
-Hi, I'm Chintan Patel.
+I’m an IT Development Manager at Vi in the Chicago area and an MBA candidate at the [University of Chicago Booth School of Business](https://www.chicagobooth.edu/).
 
-I am based in Northwest suburb of Chicago. 
+I’m interested in how teams decide which numbers to trust, where AI can help and how to tell whether a technology investment paid off. I write about these questions in [Insights](/insights).
 
-I am currently pursuing my MBA at the [University of Chicago Booth School of Business](https://www.chicagobooth.edu/) to further elevate my leadership and strategic decision-making capabilities. 
-
-My career is guided by a strong belief in ethical leadership, continuous learning, and making a positive impact both within the organizations I serve and through philanthropic efforts supporting underserved communities.
-
-I am a lifelong learner, constantly drawing inspiration from the books I read to push boundaries and achieve great things.
-
-Outside of my professional and academic pursuits, I deeply cherish the time I spend with family and friends. You can also find me on the court as an avid volleyball enthusiast or proudly cheering on the US National Team. 
-
-**Contacting Me:** Please get in touch with me on [LinkedIn](https://www.linkedin.com/in/chintanpatel42). I am happy to chat.
-[Resume](/resume)
+Ethical leadership, lifelong learning and supporting underserved communities matter to me. Outside work and school, I spend time with family and friends, read, play volleyball and cheer for the U.S. national team.

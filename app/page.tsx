@@ -1,36 +1,39 @@
 import SiteNav from '@/components/SiteNav'
 import AboutContent from '@/content/about.md'
+import { posts } from '@/content/writing/posts'
+
+export const metadata = {
+  title: 'Chintan Patel | Business Intelligence, Data & AI',
+  description: 'IT Development Manager at Vi and Chicago Booth MBA candidate writing about data, business intelligence and AI leadership.',
+}
 
 export default function Home() {
   return (
-    <main className="max-w-2xl mx-auto px-6 py-12">
-      <div className="space-y-8">
-
-        {/* Header */}
-        <header className="text-center">
-          <h1 className="text-3xl font-bold mb-4 text-fx-black">Chintan Patel</h1>
-          <SiteNav current="/" />
-        </header>
-
-        {/* About Content — edit this in content/about.mdx */}
-        <section className="space-y-6 text-justify">
-          <AboutContent />
-        </section>
-
-        {/* Footer - About this site section */}
-        <section className="border-t border-fx-200 pt-8">
-          <h2 className="text-2xl font-semibold mb-6 text-fx-black">About this site</h2>
-          <p className="text-fx-700 leading-relaxed">
-            This site is built with{' '}
-            <a href="https://nextjs.org" className="text-fx-red hover:text-fx-orange transition-colors">Next.js</a>,{' '}
-            <a href="https://tailwindcss.com" className="text-fx-red hover:text-fx-orange transition-colors">Tailwind</a>, and{' '}
-            <a href="https://mdxjs.com" className="text-fx-red hover:text-fx-orange transition-colors">MDX</a>. Huge thank you to{' '}
-            <a href="https://stephango.com" className="text-fx-red hover:text-fx-orange transition-colors">Steph Ango</a> for the{' '}
-            <a href="https://stephango.com/flexoki" className="text-fx-red hover:text-fx-orange transition-colors">Flexoki theme</a>.
-          </p>
-        </section>
-
-      </div>
+    <main className="max-w-2xl mx-auto px-6 py-12 space-y-8">
+      <header className="text-center">
+        <h1 className="text-3xl font-bold mb-4">Chintan Patel</h1>
+        <SiteNav current="/" />
+      </header>
+      <section className="space-y-5">
+        <h2 className="text-2xl font-semibold">Business Intelligence, Data &amp; AI Leadership</h2>
+        <AboutContent />
+        <div className="flex gap-6 text-fx-red">
+          <a className="hover:underline" href="/resume">View my résumé →</a>
+          <a className="hover:underline" href="https://www.linkedin.com/in/chintanpatel42">LinkedIn ↗</a>
+        </div>
+      </section>
+      <section className="border-t border-fx-200 pt-6 space-y-4">
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-xl font-semibold">Selected insights</h2>
+          <a href="/insights" className="text-fx-red hover:underline">View all →</a>
+        </div>
+        {posts.slice(0, 3).map(post => (
+          <a key={post.slug} className="block text-fx-red hover:underline" href={'/insights/' + post.slug}>{post.title}</a>
+        ))}
+      </section>
+      <footer className="border-t border-fx-200 pt-5 text-sm text-fx-700">
+        Built with <a className="underline" href="https://nextjs.org">Next.js</a>, Tailwind and MDX. Colors by <a className="underline" href="https://stephango.com/flexoki">Steph Ango’s Flexoki</a>.
+      </footer>
     </main>
   )
 }

@@ -1,38 +1,35 @@
-export interface Post {
-  title: string
-  slug: string
-  date: string
-  description: string
-  category: string
-}
+// For a new Insight, add Markdown, import it and register it with a unique slug.
+// The article page and library listing are generated from this list.
+import Revenue from '../insights/revenue.md'
+import Website from './technology/how-i-used-ai-to-build-my-personal-website.md'
+import Booth from './personal-stories/why-i-decided-to-pursue-mba-at-uchicago-booth.md'
 
-export interface Category {
-  name: string
-  slug: string
-}
-
-export const categories: Category[] = [
-  { name: 'Personal Stories', slug: 'personal-stories' },
-  { name: 'Technology', slug: 'technology' },
-]
-
-// To add a new article:
-// 1. Create a .md file in content/writing/<category-slug>/<article-slug>.md
-// 2. Create a route at app/writing/<article-slug>/page.tsx
-// 3. Add an entry below with the matching category slug
-export const posts: Post[] = [
+export const posts = [
   {
-    title: 'Why I Decided to Pursue MBA at UChicago Booth',
-    slug: 'why-i-decided-to-pursue-mba-at-uchicago-booth',
-    date: 'JUN 13, 2026',
-    description: 'How hitting a plateau in my tech career led me to pursue an MBA at one of the world\'s top business schools.',
-    category: 'personal-stories',
+    title: 'Two dashboards disagree on revenue. Which one is right?',
+    slug: 'when-revenue-dashboards-disagree',
+    topics: ['BI', 'Data', 'Strategy'],
+    description: 'How a single order can explain a $250,000 gap, and how to keep a reporting fix from creating a bigger problem.',
+    minutes: 2,
+    date: '',
+    Article: Revenue,
   },
   {
     title: 'How I Used AI to Build My Personal Website',
     slug: 'how-i-used-ai-to-build-my-personal-website',
-    date: 'JUN 19, 2026',
-    description: 'How I used Claude, GitHub, Vercel, and Obsidian to build and deploy my personal site without a traditional CMS.',
-    category: 'technology',
+    topics: ['AI'],
+    description: 'How I used Claude, GitHub, Vercel and Obsidian to build and publish this site.',
+    date: 'Jun 19, 2026',
+    minutes: 2,
+    Article: Website,
+  },
+  {
+    title: 'Why I Decided to Pursue an MBA at UChicago Booth',
+    slug: 'why-i-decided-to-pursue-mba-at-uchicago-booth',
+    topics: ['Leadership'],
+    description: 'What a plateau in my technology career taught me about the business skills I wanted to develop.',
+    date: 'Jun 13, 2026',
+    minutes: 2,
+    Article: Booth,
   },
 ]
