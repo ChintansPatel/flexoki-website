@@ -33,4 +33,9 @@ export const books: Book[] = [
     title: 'I Will Teach You to Be Rich: Ramit Sethi',
     slug: 'i-will-teach-you-to-be-rich',
   },
+  {
+    category: 'Finance',
+    title: 'The Psychology of Money: Morgan Housel',
+    slug: 'the-psychology-of-money',
+  },
 ]
