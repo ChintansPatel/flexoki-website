@@ -1,5 +1,7 @@
 import BookContent from '@/content/bookshelf/the-psychology-of-money.md'
 
+export const metadata = { title: 'The Psychology of Money by Morgan Housel | Chintan Patel' }
+
 export default function ThePsychologyOfMoney() {
   return (
     <main className="max-w-2xl mx-auto px-6 py-12">
