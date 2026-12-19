@@ -32,7 +32,7 @@ export default async function Insight(props: Props) {
       </article>
       <footer className="flex gap-6 border-t border-fx-200 pt-5 text-fx-red">
         <a href="/insights">All insights</a>
-        <a href="/resume">View my résumé</a>
+        <a href="/resume">View my resume</a>
       </footer>
     </main>
   )

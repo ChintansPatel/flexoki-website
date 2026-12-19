@@ -24,7 +24,7 @@ export default function CaseStudies() {
         </article>
       ))}
       <footer className="border-t border-fx-200 pt-5 space-y-5">
-        <a className="text-fx-red hover:text-fx-orange" href="/resume">View my résumé →</a>
+        <a className="text-fx-red hover:text-fx-orange" href="/resume">View my resume →</a>
       </footer>
     </main>
   )

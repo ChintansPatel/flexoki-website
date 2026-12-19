@@ -18,7 +18,7 @@ export default function Home() {
         <h2 className="text-2xl font-semibold">Business Intelligence, Data &amp; AI Leadership</h2>
         <AboutContent />
         <div className="flex gap-6 text-fx-red">
-          <a className="hover:underline" href="/resume">View my résumé →</a>
+          <a className="hover:underline" href="/resume">View my resume →</a>
           <a className="hover:underline" href="https://www.linkedin.com/in/chintanpatel42">LinkedIn ↗</a>
         </div>
       </section>
