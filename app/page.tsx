@@ -3,8 +3,8 @@ import AboutContent from '@/content/about.md'
 import { posts } from '@/content/writing/posts'
 
 export const metadata = {
-  title: 'Chintan Patel | Business Intelligence, Data & AI',
-  description: 'IT Development Manager at Vi and Chicago Booth MBA candidate writing about data, business intelligence and AI leadership.',
+  title: 'Chintan Patel',
+  description: 'Chintan Patel is a lifelong learner and Chicago Booth MBA candidate who is passionate about finance and economics.',
 }
 
 export default function Home() {
@@ -15,7 +15,6 @@ export default function Home() {
         <SiteNav current="/" />
       </header>
       <section className="space-y-5">
-        <h2 className="text-2xl font-semibold">Business Intelligence, Data &amp; AI Leadership</h2>
         <AboutContent />
         <div className="flex gap-6 text-fx-red">
           <a className="hover:underline" href="/resume">View my resume →</a>
