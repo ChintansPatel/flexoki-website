@@ -29,7 +29,7 @@ export default function Bookshelf() {
               <h2 className="text-2xl font-bold text-fx-black">{category}</h2>
               <ul className="space-y-3">
                 {titles.map(book => (
-                  <li key={book.title} className="text-fx-black text-lg font-medium">
+                  <li key={book.title} className="text-fx-red text-lg font-medium">
                     {book.title}{book.favorite ? ' *' : ''}
                   </li>
                 ))}
