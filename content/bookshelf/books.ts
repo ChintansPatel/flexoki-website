@@ -20,6 +20,10 @@ export const books: Book[] = [
     category: 'Behavioral Econ',
   },
   {
+    title: 'Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones: James Clear',
+    category: 'Behavioral Econ',
+  },
+  {
     title: "Good to Great: Why Some Companies Make the Leap... and Others Don't: Jim Collins",
     category: 'Business',
   },
